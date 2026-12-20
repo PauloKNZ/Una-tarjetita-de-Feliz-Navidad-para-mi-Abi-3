@@ -76,13 +76,23 @@ h1 span:nth-child(1){animation-delay:.3s;}h1 span:nth-child(2){animation-delay:.
 .close h3{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:16px 0 10px;}
 .names{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;color:var(--gold-s);}
 .foot{margin-top:34px;font-size:.76rem;letter-spacing:.05em;color:var(--dim);}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+section:not(.hero)>*:not(.deco){position:relative;z-index:2}
+.fi{position:absolute;bottom:-8%;opacity:.5;animation:rise 20s linear infinite,sway 4s ease-in-out infinite alternate}
+.fi svg{width:100%;height:100%;display:block}.fi.h svg{fill:#ff6f83}
+@keyframes rise{to{bottom:108%}}
+@keyframes sway{from{transform:translateX(-14px) rotate(-10deg)}to{transform:translateX(14px) rotate(10deg)}}
+.mt{position:absolute;bottom:0}.mt svg{width:100%;display:block}
+.lights{position:absolute;top:0;left:0;right:0;height:22px;display:flex;justify-content:space-around}
+.lights::before{content:'';position:absolute;top:5px;left:0;right:0;border-top:1px solid rgba(232,181,74,.35)}
+.lights i{width:8px;height:8px;margin-top:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:blink 2.2s ease-in-out infinite}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="flor" viewBox="0 0 100 100">
 <g fill="#f0a93a"><ellipse cx="50" cy="28" rx="13" ry="22"/><ellipse cx="50" cy="28" rx="13" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="22" transform="rotate(288 50 50)"/></g>
 <g fill="#ffd873" opacity=".85"><ellipse cx="50" cy="32" rx="8" ry="15"/><ellipse cx="50" cy="32" rx="8" ry="15" transform="rotate(72 50 50)"/><ellipse cx="50" cy="32" rx="8" ry="15" transform="rotate(144 50 50)"/><ellipse cx="50" cy="32" rx="8" ry="15" transform="rotate(216 50 50)"/><ellipse cx="50" cy="32" rx="8" ry="15" transform="rotate(288 50 50)"/></g>
-<circle cx="50" cy="50" r="10" fill="#7a4a1e"/><circle cx="47" cy="47" r="4" fill="#fff3c4" opacity=".8"/></symbol></defs></svg>
+<circle cx="50" cy="50" r="10" fill="#7a4a1e"/><circle cx="47" cy="47" r="4" fill="#fff3c4" opacity=".8"/></symbol><symbol id="cor" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.200 8.400 3 5 6.300 5c2 0 3.700 1.100 5.700 3.200C14 6.100 15.700 5 17.700 5 21 5 22.800 8.400 21.500 11.800 19.500 16.400 12 21 12 21z"/></symbol></defs></svg>
 
 <section class="hero">
   <div class="sky" id="sky"><div class="moon"></div><div class="shoot"></div></div>
@@ -151,7 +161,15 @@ h1 span:nth-child(1){animation-delay:.3s;}h1 span:nth-child(2){animation-delay:.
   const sky=document.getElementById('sky'),snow=document.getElementById('snow');
   for(let i=0;i<60;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*4+'s';sky.appendChild(s);}
   for(let i=0;i<90;i++){const f=document.createElement('div');f.className='flake';const z=1.5+Math.random()*4.5;f.style.width=f.style.height=z+'px';f.style.left=Math.random()*100+'vw';const d=14-z*1.4+Math.random()*4;f.style.animationDuration=d+'s';f.style.animationDelay=-Math.random()*d+'s';f.style.setProperty('--dx',(Math.random()*80-40)+'px');snow.appendChild(f);}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.25});
+  const TREE='<svg viewBox="0 0 60 80"><rect x="27" y="66" width="6" height="12" fill="#5a3a22"/><polygon points="30,6 46,30 14,30" fill="#1f6b4f"/><polygon points="30,20 50,48 10,48" fill="#1a5c43"/><polygon points="30,36 54,68 6,68" fill="#154d38"/><circle cx="30" cy="5" r="4" fill="#ffd873"/><circle class="b" cx="30" cy="26" r="2.4" fill="#ffd873"/><circle class="b" cx="22" cy="46" r="2.4" fill="#e8434c"/><circle class="b" cx="38" cy="52" r="2.4" fill="#ffd873"/><circle class="b" cx="16" cy="62" r="2.4" fill="#e8434c"/><circle class="b" cx="44" cy="62" r="2.4" fill="#ffd873"/></svg>';
+document.querySelectorAll('section:not(.hero)').forEach(sec=>{
+  const d=document.createElement('div');d.className='deco';
+  for(let i=0;i<16;i++){const e=document.createElement('div');const h=i%2===0;e.className='fi'+(h?' h':'');const z=14+Math.random()*20;e.style.width=e.style.height=z+'px';e.style.left=Math.random()*94+'%';const du=18+Math.random()*16;e.style.animationDuration=du+'s,'+(3+Math.random()*3)+'s';e.style.animationDelay=(-Math.random()*du)+'s,'+(-Math.random()*3)+'s';e.innerHTML=h?'<svg viewBox="0 0 24 24"><use href="#cor"/></svg>':'<svg viewBox="0 0 100 100"><use href="#flor"/></svg>';d.appendChild(e);}
+  [[2,44],[12,32],[80,34],[86,44]].forEach(([l,w])=>{const t=document.createElement('div');t.className='mt';t.style.left=l+'%';t.style.width=w+'px';t.innerHTML=TREE;d.appendChild(t);});
+  const L=document.createElement('div');L.className='lights';for(let i=0;i<14;i++){const b=document.createElement('i');b.style.color=['#e8434c','#ffd873','#4fd18b','#ffd873'][i%4];b.style.animationDelay=(i*.25)+'s';L.appendChild(b);}d.appendChild(L);
+  sec.prepend(d);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.25});
   document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('w')?(i%3)*.15:0)+'s';io.observe(el);});
 </script>
 </body>
